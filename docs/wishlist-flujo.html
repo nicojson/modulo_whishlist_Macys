@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wishlist — flujo y algoritmos</title>
+    <style>
+      :root {
+        --azul: #2563eb;
+        --rojo: #dc2626;
+        --verde: #15803d;
+        --borde: #d8dee9;
+        --fondo: #f4f7fb;
+        --texto: #172033;
+        --muted: #64748b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Segoe UI,
+          system-ui,
+          sans-serif;
+        background: var(--fondo);
+        color: var(--texto);
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--borde);
+        padding: 18px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 24px;
+      }
+      h2 {
+        margin: 0 0 14px;
+        font-size: 18px;
+      }
+      .sub {
+        color: var(--muted);
+        margin: 0;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--borde);
+        background: white;
+        color: var(--texto);
+        border-radius: 8px;
+        padding: 9px 12px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      button.active {
+        background: var(--azul);
+        color: white;
+        border-color: var(--azul);
+      }
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 24px 28px 40px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--borde);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #edf0f5;
+        margin: -16px -16px 12px;
+        padding: 12px 16px;
+        font-weight: 800;
+      }
+      .number {
+        background: #edf4ff;
+        color: #1d4ed8;
+        border-radius: 999px;
+        padding: 3px 8px;
+        font-size: 12px;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #edf0f5;
+        text-align: left;
+        padding: 10px;
+      }
+      th {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .algo {
+        margin-bottom: 12px;
+      }
+      .algo-grid {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 16px;
+      }
+      .steps {
+        display: grid;
+        gap: 7px;
+      }
+      .step {
+        display: flex;
+        gap: 10px;
+      }
+      .step b {
+        color: #94a3b8;
+      }
+      .hidden {
+        display: none;
+      }
+      ul.clean {
+        margin: 0;
+        padding-left: 18px;
+        line-height: 1.9;
+      }
+      .footer {
+        margin-top: 18px;
+        color: #94a3b8;
+        font-size: 12px;
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .algo-grid {
+          grid-template-columns: 1fr;
+        }
+        header {
+          align-items: flex-start;
+        }
+        .tabs {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Wishlist — flujo Figma y algoritmos</h1>
+        <p class="sub">
+          Blueprint de implementación del módulo de intercambio navideño
+        </p>
+      </div>
+      <nav class="tabs">
+        <button class="active" data-view="flow">1. Flujo UX</button
+        ><button data-view="algorithms">2. Algoritmos</button
+        ><button data-view="handoff">3. Figma handoff</button>
+      </nav>
+    </header>
+    <main>
+      <section id="flow">
+        <h2>Recorrido principal</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="card-header">
+              Crear grupo <span class="number">01</span>
+            </div>
+            <p>Captura nombre y valida el formulario.</p>
+            <p class="muted">Estado: nombreGrupo</p>
+            <p class="muted">src/js/grupo.js</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              Agregar participantes <span class="number">02</span>
+            </div>
+            <p>Agrega, edita o elimina; exige mínimo 3.</p>
+            <p class="muted">Estado: participantes[]</p>
+            <p class="muted">src/js/participantes.js</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              Confirmar grupo <span class="number">03</span>
+            </div>
+            <p>Revisa datos, confirma o regresa a editar.</p>
+            <p class="muted">Estado: grupoConfirmado</p>
+            <p class="muted">src/js/confirmacion.js</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              Inicio del grupo <span class="number">04</span>
+            </div>
+            <p>Selecciona el participante que registrará deseos.</p>
+            <p class="muted">Estado: grupoActual</p>
+            <p class="muted">src/js/capturaDeseos.js</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              Capturar deseos <span class="number">05</span>
+            </div>
+            <p>Valida exactamente 3 textos de hasta 300 caracteres.</p>
+            <p class="muted">Estado: cpaturaDeseso</p>
+            <p class="muted">src/js/capturaDeseos.js</p>
+          </article>
+          <article class="card">
+            <div class="card-header">
+              Confirmar y guardar <span class="number">06</span>
+            </div>
+            <p>Guarda localmente y sincroniza con PostgreSQL.</p>
+            <p class="muted">Estado: wishlistUsuario</p>
+            <p class="muted">src/js/capturaDeseos.js</p>
+          </article>
+        </div>
+        <div class="card" style="margin-top: 12px">
+          <div class="card-header">Decisiones de navegación</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Punto</th>
+                <th>Sí / válido</th>
+                <th>No / inválido</th>
+                <th>Vista siguiente</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Nombre</td>
+                <td>Nombre recortado</td>
+                <td>Campo vacío</td>
+                <td>Mantiene creación</td>
+              </tr>
+              <tr>
+                <td>Participantes</td>
+                <td>Cantidad >= 3</td>
+                <td>Cantidad < 3</td>
+                <td>Mantiene creación + error</td>
+              </tr>
+              <tr>
+                <td>Confirmación grupo</td>
+                <td>Sí</td>
+                <td>No</td>
+                <td>Inicio del grupo / editar</td>
+              </tr>
+              <tr>
+                <td>Deseos</td>
+                <td>3 deseos válidos</td>
+                <td>Vacío o >300</td>
+                <td>Confirmación / captura</td>
+              </tr>
+              <tr>
+                <td>Confirmación deseos</td>
+                <td>Confirmar</td>
+                <td>Regresar</td>
+                <td>Éxito / editar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="algorithms" class="hidden">
+        <h2>Pseudocódigo por capacidad</h2>
+        <article class="card algo">
+          <div class="card-header">
+            Validación de grupo <span class="number">A1</span>
+          </div>
+          <div class="algo-grid">
+            <div>
+              <p class="muted">ENTRADA</p>
+              <strong>nombreGrupo, participantes[]</strong>
+              <p class="muted">SALIDA</p>
+              <strong>Datos listos para confirmación</strong>
+            </div>
+            <div class="steps">
+              <div class="step"><b>01</b><span>Recortar espacios</span></div>
+              <div class="step">
+                <b>02</b><span>Rechazar nombre vacío</span>
+              </div>
+              <div class="step">
+                <b>03</b><span>Rechazar edición pendiente</span>
+              </div>
+              <div class="step">
+                <b>04</b><span>Exigir participantes.length >= 3</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card algo">
+          <div class="card-header">
+            Alta de participante <span class="number">A2</span>
+          </div>
+          <div class="algo-grid">
+            <div>
+              <p class="muted">ENTRADA</p>
+              <strong>texto, indiceEdicion</strong>
+              <p class="muted">SALIDA</p>
+              <strong>Lista actualizada</strong>
+            </div>
+            <div class="steps">
+              <div class="step"><b>01</b><span>Recortar nombre</span></div>
+              <div class="step">
+                <b>02</b><span>Si está vacío: mostrar error</span>
+              </div>
+              <div class="step">
+                <b>03</b><span>Si índice es null: insertar</span>
+              </div>
+              <div class="step">
+                <b>04</b><span>Si índice existe: reemplazar</span>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card algo">
+          <div class="card-header">
+            Confirmación transaccional del grupo <span class="number">A3</span>
+          </div>
+          <div class="algo-grid">
+            <div>
+              <p class="muted">ENTRADA</p>
+              <strong>nombreGrupo, participantes[]</strong>
+              <p class="muted">SALIDA</p>
+              <strong>grupo_id y participantesDB</strong>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <b>01</b><span>Guardar respaldo en localStorage</span>
+              </div>
+              <div class="step"><b>02</b><span>BEGIN</span></div>
+              <div class="step"><b>03</b><span>INSERT grupos</span></div>
+              <div class="step"><b>04</b><span>INSERT participantes</span></div>
+              <div class="step"><b>05</b><span>COMMIT; o ROLLBACK</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="card algo">
+          <div class="card-header">
+            Validación de tres deseos <span class="number">A4</span>
+          </div>
+          <div class="algo-grid">
+            <div>
+              <p class="muted">ENTRADA</p>
+              <strong>deseo1, deseo2, deseo3</strong>
+              <p class="muted">SALIDA</p>
+              <strong>Borrador confirmado</strong>
+            </div>
+            <div class="steps">
+              <div class="step"><b>01</b><span>Recortar cada deseo</span></div>
+              <div class="step">
+                <b>02</b><span>Exigir longitud 1..300</span>
+              </div>
+              <div class="step">
+                <b>03</b><span>Construir arreglo en orden</span>
+              </div>
+              <div class="step"><b>04</b><span>Mostrar confirmación</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="card algo">
+          <div class="card-header">
+            Persistencia de wishlist <span class="number">A5</span>
+          </div>
+          <div class="algo-grid">
+            <div>
+              <p class="muted">ENTRADA</p>
+              <strong>grupoId, participanteId, deseos[]</strong>
+              <p class="muted">SALIDA</p>
+              <strong>Wishlist guardada</strong>
+            </div>
+            <div class="steps">
+              <div class="step">
+                <b>01</b><span>Validar exactamente 3 elementos</span>
+              </div>
+              <div class="step">
+                <b>02</b><span>Guardar respaldo local</span>
+              </div>
+              <div class="step"><b>03</b><span>BEGIN</span></div>
+              <div class="step">
+                <b>04</b><span>INSERT wishlist y 3 deseos ordenados</span>
+              </div>
+              <div class="step"><b>05</b><span>COMMIT</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="handoff" class="hidden">
+        <h2>Especificación Figma</h2>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-header">Frames recomendados</div>
+            <ul class="clean">
+              <li>Crear grupo</li>
+              <li>Registro de participantes</li>
+              <li>Confirmar grupo</li>
+              <li>Inicio del grupo</li>
+              <li>Capturar 3 deseos</li>
+              <li>Confirmar deseos</li>
+              <li>Mis deseos guardados</li>
+              <li>Estado de error</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">Componentes y variantes</div>
+            <ul class="clean">
+              <li>Campo — default / error / focus</li>
+              <li>Botón — primario / secundario / peligro / deshabilitado</li>
+              <li>Lista participante — lectura / edición / vacío</li>
+              <li>Alerta — obligatoria / éxito / almacenamiento</li>
+              <li>Tarjeta — grupo / wishlist / final</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-header">Arquitectura de estados</div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Estado</th>
+                  <th>Responsabilidad</th>
+                  <th>Persistencia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>appIntercambio</td>
+                  <td>Grupo y participantes</td>
+                  <td>Memoria + localStorage</td>
+                </tr>
+                <tr>
+                  <td>grupoActual</td>
+                  <td>Grupo seleccionado</td>
+                  <td>localStorage</td>
+                </tr>
+                <tr>
+                  <td>borrador</td>
+                  <td>Tres deseos temporales</td>
+                  <td>Memoria</td>
+                </tr>
+                <tr>
+                  <td>wishlistUsuario</td>
+                  <td>Lista final</td>
+                  <td>localStorage</td>
+                </tr>
+                <tr>
+                  <td>PostgreSQL</td>
+                  <td>Registro corporativo</td>
+                  <td>Transacciones SQL</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-header">Endpoints y contrato</div>
+            <ul class="clean">
+              <li>
+                <strong>POST /api/grupos</strong> → nombreGrupo +
+                participantes[]
+              </li>
+              <li>
+                <strong>POST /api/wishlists</strong> → grupoId + participanteId
+                + deseos[]
+              </li>
+              <li>
+                <strong>GET /api/wishlists/:grupoId</strong> → wishlists
+                ordenadas
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <p class="footer">
+        Fuentes: src/index.html · src/js/*.js · backend/server.js ·
+        backend/db.js
+      </p>
+    </main>
+    <script>
+      document.querySelectorAll("[data-view]").forEach((button) =>
+        button.addEventListener("click", () => {
+          document
+            .querySelectorAll("[data-view]")
+            .forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          document
+            .querySelectorAll("main section")
+            .forEach((section) => section.classList.add("hidden"));
+          document
+            .getElementById(button.dataset.view)
+            .classList.remove("hidden");
+        }),
+      );
+    </script>
+  </body>
+</html>

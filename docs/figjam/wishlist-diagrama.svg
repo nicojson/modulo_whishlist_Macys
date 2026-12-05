@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+  <rect width="1600" height="1100" fill="#F4F7FB"/>
+  <text x="70" y="65" font-family="Arial" font-size="36" font-weight="700" fill="#172033">Wishlist — flujo de implementación</text>
+  <text x="70" y="98" font-family="Arial" font-size="16" fill="#64748B">Grupo → Participantes → Confirmación → Wishlist → Persistencia</text>
+
+  <g font-family="Arial">
+    <!-- Flow cards -->
+    <rect x="70" y="140" width="230" height="150" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="70" y="140" width="230" height="42" rx="14" fill="#2563EB"/><rect x="70" y="168" width="230" height="14" fill="#2563EB"/>
+    <text x="185" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">01 Crear grupo</text>
+    <text x="90" y="215" font-size="14" fill="#172033">Captura nombreGrupo</text><text x="90" y="240" font-size="14" fill="#172033">Valida campo obligatorio</text><text x="90" y="265" font-size="13" fill="#64748B">grupo.js</text>
+
+    <path d="M300 215 H345" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="345" y="140" width="230" height="150" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="345" y="140" width="230" height="42" rx="14" fill="#2563EB"/><rect x="345" y="168" width="230" height="14" fill="#2563EB"/>
+    <text x="460" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">02 Participantes</text>
+    <text x="365" y="215" font-size="14" fill="#172033">Agregar / editar / eliminar</text><text x="365" y="240" font-size="14" fill="#172033">Mínimo = 3 participantes</text><text x="365" y="265" font-size="13" fill="#64748B">participantes.js</text>
+
+    <path d="M575 215 H620" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="620" y="140" width="230" height="150" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="620" y="140" width="230" height="42" rx="14" fill="#2563EB"/><rect x="620" y="168" width="230" height="14" fill="#2563EB"/>
+    <text x="735" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">03 Confirmar grupo</text>
+    <text x="640" y="215" font-size="14" fill="#172033">Sí: persistir</text><text x="640" y="240" font-size="14" fill="#172033">No: regresar a editar</text><text x="640" y="265" font-size="13" fill="#64748B">confirmacion.js</text>
+
+    <path d="M850 215 H895" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="895" y="140" width="230" height="150" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="895" y="140" width="230" height="42" rx="14" fill="#2563EB"/><rect x="895" y="168" width="230" height="14" fill="#2563EB"/>
+    <text x="1010" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">04 Inicio</text>
+    <text x="915" y="215" font-size="14" fill="#172033">Cargar grupo confirmado</text><text x="915" y="240" font-size="14" fill="#172033">Seleccionar participante</text><text x="915" y="265" font-size="13" fill="#64748B">capturaDeseos.js</text>
+
+    <path d="M1125 215 H1170" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="1170" y="140" width="360" height="150" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="1170" y="140" width="360" height="42" rx="14" fill="#2563EB"/><rect x="1170" y="168" width="360" height="14" fill="#2563EB"/>
+    <text x="1350" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">05 Capturar 3 deseos</text>
+    <text x="1190" y="215" font-size="14" fill="#172033">Trim + longitud 1…300</text><text x="1190" y="240" font-size="14" fill="#172033">Arreglo deseos[0..2]</text><text x="1190" y="265" font-size="13" fill="#64748B">capturaDeseos.js</text>
+
+    <!-- Decision -->
+    <rect x="70" y="360" width="1460" height="250" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="100" y="405" font-size="22" font-weight="700" fill="#172033">Algoritmos de validación y navegación</text>
+    <line x1="560" y1="390" x2="560" y2="580" stroke="#E2E8F0" stroke-width="2"/><line x1="1050" y1="390" x2="1050" y2="580" stroke="#E2E8F0" stroke-width="2"/>
+
+    <text x="100" y="445" font-size="16" font-weight="700" fill="#2563EB">A1 Validar grupo</text>
+    <text x="100" y="475" font-size="14" fill="#172033">1. Trim(nombreGrupo)</text><text x="100" y="500" font-size="14" fill="#172033">2. nombre != vacío</text><text x="100" y="525" font-size="14" fill="#172033">3. participantes.length >= 3</text><text x="100" y="550" font-size="13" fill="#64748B">NO → mostrar error / SI → confirmar</text>
+
+    <text x="590" y="445" font-size="16" font-weight="700" fill="#2563EB">A2 Gestionar participante</text>
+    <text x="590" y="475" font-size="14" fill="#172033">1. Trim(nombre)</text><text x="590" y="500" font-size="14" fill="#172033">2. Vacío → error</text><text x="590" y="525" font-size="14" fill="#172033">3. índice null → push / otro → reemplazar</text><text x="590" y="550" font-size="13" fill="#64748B">Eliminar → splice / editar → actualizar</text>
+
+    <text x="1080" y="445" font-size="16" font-weight="700" fill="#2563EB">A3 Validar deseos</text>
+    <text x="1080" y="475" font-size="14" fill="#172033">1. Trim(deseo 1..3)</text><text x="1080" y="500" font-size="14" fill="#172033">2. No vacíos</text><text x="1080" y="525" font-size="14" fill="#172033">3. Cada longitud &lt;= 300</text><text x="1080" y="550" font-size="13" fill="#64748B">NO → foco + error / SI → borrador</text>
+
+    <!-- Persistence -->
+    <rect x="70" y="660" width="1460" height="360" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <text x="100" y="705" font-size="22" font-weight="700" fill="#172033">Persistencia y respaldo</text>
+
+    <rect x="100" y="745" width="300" height="210" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2"/>
+    <text x="250" y="785" text-anchor="middle" font-size="18" font-weight="700" fill="#1E40AF">Cliente / navegador</text>
+    <text x="125" y="825" font-size="14" fill="#172033">grupoConfirmado</text><text x="125" y="855" font-size="14" fill="#172033">wishlistUsuario</text><text x="125" y="885" font-size="14" fill="#172033">appIntercambio</text><text x="125" y="925" font-size="13" fill="#64748B">localStorage + estado de memoria</text>
+
+    <path d="M400 850 H520" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)"/><text x="460" y="835" text-anchor="middle" font-size="13" fill="#64748B">fetch JSON</text>
+
+    <rect x="520" y="745" width="430" height="210" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+    <text x="735" y="785" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">API Express</text>
+    <text x="545" y="825" font-size="14" fill="#172033">POST /api/grupos</text><text x="545" y="855" font-size="14" fill="#172033">POST /api/wishlists</text><text x="545" y="885" font-size="14" fill="#172033">GET /api/wishlists/:grupoId</text><text x="545" y="925" font-size="13" fill="#64748B">Validación HTTP + control de errores</text>
+
+    <path d="M950 850 H1070" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)"/><text x="1010" y="835" text-anchor="middle" font-size="13" fill="#64748B">transacción</text>
+
+    <rect x="1070" y="745" width="430" height="210" rx="12" fill="#ECFDF5" stroke="#86EFAC" stroke-width="2"/>
+    <text x="1285" y="785" text-anchor="middle" font-size="18" font-weight="700" fill="#166534">PostgreSQL</text>
+    <text x="1095" y="825" font-size="14" fill="#172033">BEGIN</text><text x="1095" y="855" font-size="14" fill="#172033">INSERT grupos / participantes</text><text x="1095" y="885" font-size="14" fill="#172033">INSERT wishlist / deseos 1..3</text><text x="1095" y="925" font-size="13" fill="#64748B">COMMIT exitoso o ROLLBACK</text>
+
+    <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#94A3B8"/></marker></defs>
+  </g>
+</svg>
